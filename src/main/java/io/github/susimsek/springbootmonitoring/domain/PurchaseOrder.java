@@ -30,7 +30,9 @@ public class PurchaseOrder extends DateAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "purchase_order_seq")
     @SequenceGenerator(
-            name = "purchase_order_seq", sequenceName = "purchase_order_seq", allocationSize = 1)
+            name = "purchase_order_seq",
+            sequenceName = "purchase_order_seq",
+            allocationSize = 1)
     private Long id;
 
     @Column(nullable = false, length = 64)

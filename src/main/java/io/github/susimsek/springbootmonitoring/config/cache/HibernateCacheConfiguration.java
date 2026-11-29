@@ -15,8 +15,7 @@ import org.springframework.context.annotation.Configuration;
 public class HibernateCacheConfiguration {
 
     @Bean
-    HibernatePropertiesCustomizer hibernateJCacheManagerCustomizer(
-            CacheManager cacheManager) {
+    HibernatePropertiesCustomizer hibernateJCacheManagerCustomizer(CacheManager cacheManager) {
         return properties -> properties.put(ConfigSettings.CACHE_MANAGER, cacheManager);
     }
 }

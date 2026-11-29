@@ -7,9 +7,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 @ConfigurationProperties(prefix = "app")
 public record ApplicationProperties(
-        @DefaultValue Cache cache,
-        @DefaultValue OpenApi openApi,
-        @DefaultValue Kafka kafka) {
+        @DefaultValue Cache cache, @DefaultValue OpenApi openApi, @DefaultValue Kafka kafka) {
 
     @ConstructorBinding
     public ApplicationProperties {
