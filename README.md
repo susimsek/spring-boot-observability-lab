@@ -4,12 +4,12 @@
 [![GraalVM](https://img.shields.io/badge/GraalVM-Native%20Image-FF6600?logo=graalvm&logoColor=white)](https://www.graalvm.org/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Docker Compose](https://img.shields.io/badge/Docker_Compose-Orchestration-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
-[![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?logo=opentelemetry&logoColor=white)](https://opentelemetry.io/)
+[![Observability](https://img.shields.io/badge/Observability-Metrics%2C%20Traces%20%26%20Logs-000000?logo=opentelemetry&logoColor=white)](https://opentelemetry.io/)
 [![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?logo=prometheus&logoColor=white)](https://prometheus.io/)
 [![Grafana](https://img.shields.io/badge/Grafana-Observability-F46800?logo=grafana&logoColor=white)](https://grafana.com/oss/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)](https://redis.io/)
-[![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?logo=apachekafka&logoColor=white)](https://kafka.apache.org/)
+[![Redis](https://img.shields.io/badge/Redis-GET%20%26%20SET%20Tracing-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-Producer%20%26%20Consumer-231F20?logo=apachekafka&logoColor=white)](https://kafka.apache.org/)
 [![Caffeine](https://img.shields.io/badge/Caffeine-In--Memory%20Cache-6D4C41)](https://github.com/ben-manes/caffeine)
 
 # Spring Boot Observability Lab
