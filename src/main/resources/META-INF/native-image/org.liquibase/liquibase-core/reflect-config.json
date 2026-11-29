@@ -1,0 +1,10 @@
+[
+  {
+    "name": "liquibase.change.core.CreateTableChange",
+    "allPublicMethods": true
+  },
+  {
+    "name": "liquibase.precondition.core.TableExistsPrecondition",
+    "allPublicMethods": true
+  }
+]

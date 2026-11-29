@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-purchase-order-sequence" author="susimsek">
+        <createSequence
+            sequenceName="purchase_order_seq"
+            startValue="1"
+            incrementBy="1"
+            minValue="1"
+            maxValue="9999999999999999"
+            cacheSize="100"
+            cycle="false"/>
+    </changeSet>
+
+    <changeSet id="002-create-purchase-orders-table" author="susimsek">
+        <createTable tableName="purchase_orders">
+            <column name="id" type="bigint" defaultValueSequenceNext="purchase_order_seq">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_purchase_orders"/>
+            </column>
+            <column name="sku" type="varchar(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="unit_price" type="decimal(12, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp" defaultValueComputed="${now}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp" defaultValueComputed="${now}">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

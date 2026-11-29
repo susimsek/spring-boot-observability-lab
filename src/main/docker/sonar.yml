@@ -1,0 +1,23 @@
+# Local development tooling only. Do not use this container in production.
+name: spring-boot-observability-lab
+
+services:
+  sonarqube:
+    image: sonarqube:26.9.0.129388-community
+    container_name: spring-observability-sonarqube
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports:
+      - "127.0.0.1:9000:9000"
+    # Persistence is disabled by default for this local development tool.
+    # Uncomment these mounts and the volume declarations below when needed.
+    # volumes:
+    #   - sonarqube-data:/opt/sonarqube/data
+    #   - sonarqube-extensions:/opt/sonarqube/extensions
+    #   - sonarqube-logs:/opt/sonarqube/logs
+
+# Uncomment together with the service mounts above to persist SonarQube data.
+# volumes:
+#   sonarqube-data:
+#   sonarqube-extensions:
+#   sonarqube-logs:

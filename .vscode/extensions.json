@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "humao.rest-client",
+    "redhat.java",
+    "vmware.vscode-spring-boot"
+  ]
+}

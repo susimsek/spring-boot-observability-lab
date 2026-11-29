@@ -1,0 +1,124 @@
+spring:
+  application:
+    name: spring-boot-observability-lab
+  profiles:
+    default: dev
+  http:
+    serviceclient:
+      json-placeholder:
+        base-url: https://jsonplaceholder.typicode.com
+  jpa:
+    properties:
+      hibernate:
+        cache:
+          region:
+            factory_class: jcache
+          use_second_level_cache: true
+          use_query_cache: false
+        generate_statistics: true
+  cache:
+    type: jcache
+    cache-names:
+      - demo-cache
+      - purchase-orders
+    jcache:
+      provider: com.github.benmanes.caffeine.jcache.spi.CaffeineCachingProvider
+  kafka:
+    consumer:
+      group-id: observability-lab
+
+springdoc:
+  group-configs:
+    - group: orders-api
+      display-name: Orders API
+      paths-to-match:
+        - /api/v1/orders/**
+    - group: demo-api
+      display-name: Observability Demo API
+      paths-to-match:
+        - /api/v1/demo/**
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  tomcat:
+    mbeanregistry:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,loggers,threaddump,caches,scheduledtasks
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        http.client.requests: true
+        jvm.gc.pause: true
+        hikaricp.connections.acquire: true
+        hikaricp.connections.creation: true
+        hikaricp.connections.usage: true
+        spring.data.repository.invocations: true
+        app.demo.work.duration: true
+        app.orders.create: true
+        app.kafka.publish.acknowledgement: true
+        lettuce: true
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    resource-attributes:
+      "service.name": ${spring.application.name}
+      "deployment.environment.name": ${spring.profiles.active:dev}
+    otlp:
+      endpoint: http://localhost:${OTLP_HTTP_PORT:4318}
+    tracing:
+      export:
+        otlp:
+          transport: http
+    logging:
+      export:
+        otlp:
+          transport: http
+  otlp:
+    metrics:
+      export:
+        step: 10s
+
+logging:
+  structured:
+    format:
+      console: logstash
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Spring Boot observability demo
+
+app:
+  cache:
+    caffeine:
+      ttl: PT10M
+      maximum-size: 10000
+  openapi:
+    title: Spring Boot Observability Lab API
+    version: v1
+    description: Metrics, traces, logs, persistence, in-memory Caffeine cache, Redis and Kafka demonstrations.
+    license: Apache-2.0
+  kafka:
+    order-topic: orders.created

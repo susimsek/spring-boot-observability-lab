@@ -1,0 +1,78 @@
+@baseUrl = {{baseUrl}}
+@orderId = {{createOrder.response.body.$.id}}
+
+### Readiness and health details
+GET {{baseUrl}}/actuator/health
+Accept: application/json
+
+### Spring Boot information
+GET {{baseUrl}}/actuator/info
+Accept: application/json
+
+### Swagger UI page
+GET {{baseUrl}}/swagger-ui.html
+Accept: text/html
+
+### OpenAPI document
+GET {{baseUrl}}/v3/api-docs
+Accept: application/json
+
+### Orders OpenAPI group
+GET {{baseUrl}}/v3/api-docs/orders-api
+Accept: application/json
+
+### Observability demo OpenAPI group
+GET {{baseUrl}}/v3/api-docs/demo-api
+Accept: application/json
+
+### Meter catalog
+GET {{baseUrl}}/actuator/metrics
+Accept: application/json
+
+### Prometheus scrape output (JVM, HTTP, application meters)
+GET {{baseUrl}}/actuator/prometheus
+Accept: text/plain
+
+### List orders from H2 (dev) or PostgreSQL (prod)
+GET {{baseUrl}}/api/v1/orders
+Accept: application/json
+
+### @name createOrder
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "sku": "observability-demo",
+  "quantity": 2,
+  "unitPrice": 21.25
+}
+
+### Publish an order event to the active Kafka broker
+POST {{baseUrl}}/api/v1/orders/{{orderId}}/publish
+Accept: application/json
+
+### Outbound call through the Spring HTTP Interface RestClient
+GET {{baseUrl}}/api/v1/demo/upstream/1
+Accept: application/json
+
+### In-memory Caffeine cache hit/miss demonstration
+GET {{baseUrl}}/api/v1/demo/cache/spring-observability
+Accept: application/json
+
+### Direct Redis SET span demonstration
+PUT {{baseUrl}}/api/v1/demo/redis/trace-example
+Content-Type: text/plain
+
+redis-tracing-value
+
+### Direct Redis GET span demonstration
+GET {{baseUrl}}/api/v1/demo/redis/trace-example
+Accept: application/json
+
+### Custom Observation, timer and trace
+GET {{baseUrl}}/api/v1/demo/work?delayMs=250
+Accept: application/json
+
+### Intentional error for error-rate, logs and trace correlation
+GET {{baseUrl}}/api/v1/demo/failure
+Accept: application/json

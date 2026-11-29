@@ -1,0 +1,10 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: io.github.susimsek.springbootmonitoring.UpgradeSpringBootParent
+displayName: Upgrade Spring Boot parent to 4.2.0
+description: Updates the Spring Boot starter parent to the selected 4.2.0 release.
+recipeList:
+  - org.openrewrite.maven.UpgradeParentVersion:
+      groupId: org.springframework.boot
+      artifactId: spring-boot-starter-parent
+      newVersion: "4.2.0"
+      onlyExternal: false
