@@ -1,5 +1,3 @@
-[![GitHub Stars](https://img.shields.io/github/stars/susimsek/spring-boot-observability-lab?style=flat&logo=github)](https://github.com/susimsek/spring-boot-observability-lab/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/susimsek/spring-boot-observability-lab?style=flat)](https://github.com/susimsek/spring-boot-observability-lab/commits/main)
 [![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?logo=spring-boot&logoColor=white)](https://spring.io/projects/spring-boot/)
 [![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apache-maven&logoColor=white)](https://maven.apache.org/)
