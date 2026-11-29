@@ -34,7 +34,7 @@ This repository is a Spring Boot observability sample. Keep changes consistent w
 | Preview the Spring Boot upgrade recipe | `mvn -s ~/.m2/settings.xml rewrite:dryRun` |
 | Build the native application | `mvn -Pprod,native -DskipTests native:compile` |
 
-The development services require Java 25, Maven, Podman, and `podman compose`. Copy `.env.example` to `.env` before running the Compose commands documented in `README.md`.
+The development services require Java 25, Maven, Docker, and Docker Compose v2. Copy `.env.example` to `.env` before running the Compose commands documented in `README.md`.
 
 ## Project Structure
 
@@ -71,7 +71,7 @@ Keep the main application class limited to bootstrapping. Put beans in focused `
 - Keep cache names centralized in `config/cache/CacheNames.java`.
 - Keep OpenAPI metadata and API group settings in YAML and bind them through `ApplicationProperties`; do not hard-code environment-specific values in configuration annotations.
 - When a change adds reflection-heavy or serialization-sensitive behavior, review its GraalVM implications and update `META-INF/native-image/` metadata as needed.
-- Add or update tests for changed behavior. Keep unit tests independent of Podman and external services unless an integration test explicitly requires them.
+- Add or update tests for changed behavior. Keep unit tests independent of Docker and external services unless an integration test explicitly requires them.
 
 ## Testing and Quality
 

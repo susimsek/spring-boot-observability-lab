@@ -32,7 +32,7 @@ mvn -Pdev gatling:test
 ## Code and Documentation
 
 - Follow Checkstyle and Spotless; format Java changes with `mvn spotless:apply`.
-- Add or update tests when behavior changes. Keep ordinary unit tests independent from Podman and external services.
+- Add or update tests when behavior changes. Keep ordinary unit tests independent from Docker and external services.
 - Update the relevant dashboard when a metric or telemetry behavior changes.
 - Keep configuration in YAML and typed configuration properties. Follow `AGENTS.md` for cache, Redis/Kafka, tracing, and native-image conventions.
 - Write project documentation in English and keep commands and configuration examples aligned with the checked-in files.

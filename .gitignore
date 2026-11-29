@@ -1,7 +1,56 @@
-/target/
-/.idea/
-.DS_Store
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+*.ids
+*.orig
+.project
+.classpath
+.settings/
+.metadata/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# Keep shared Visual Studio Code project settings and recommendations.
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Local credentials and environment overrides
 .env
-.env.local
-*.log
+.env.*
+!.env.example
+
+# Maven and generated output
+target/
+**/target/
+log/
+*.class
+*.jar
+*.war
+
+# Local databases and runtime data
 data/
+*.db
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+
+# Logs, temporary files, and editor backups
+*.log*
+*.tmp
+*.bak
+*.swp
+*.*~
+*~
